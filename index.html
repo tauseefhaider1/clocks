@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <style>
+  .circle{
+    background-image: url(https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSafdSEZSmmB3t2qGQcMN9xVGzpfd0X4rGt6g&s);
+    width: 200px;
+    background-size: cover;
+    height: 200px;
+  
+    background-color: gray;
+    border-radius: 50%;
+    position: relative;
+  }
+  /* .de{position: relative;
+    transform: translate(50%,50%);
+  } */
+  .sec{width: 5px;background-color: green;  top: 50%;transform-origin: bottom center;transform: translate(-50%, -100%);
+
+
+    left: 50%;
+  height: 70px;position: absolute;}
+  .min{
+    height: 60px;background-color: rgb(0, 226, 226);  top: 50%;transform-origin: bottom center;transform: translate(-50%, -100%);
+
+
+    left: 50%;
+    width: 5px;position: absolute;
+  }
+  .hour{
+    height: 40px;background-color: violet;  top: 50%;transform-origin: bottom center;transform: translate(-50%, -100%);
+
+
+    left: 50%;
+    width: 5px;position: absolute;
+  }
+</style>
+</head>
+
+<body>
+  <div class="circle">
+    <div class="de">
+    <div class="sec"></div>
+  <div class="min"></div>
+  <div class="hour"></div>
+  </div></div>
+  <script>
+let sec = document.querySelector('.sec');
+let min = document.querySelector('.min');
+let hour = document.querySelector('.hour');
+
+function updateClock() {
+  const now = new Date();
+
+  const hours = now.getHours();
+  const minutes = now.getMinutes();
+  const seconds = now.getSeconds();
+
+  const hourAngle = (hours % 12) * 30 + minutes * 0.5;
+  const minuteAngle = minutes * 6 + seconds * 0.1;
+  const secondAngle = seconds * 6;
+
+  hour.style.transform = `translate(-50%, -100%) rotate(${hourAngle}deg)`;
+  min.style.transform = `translate(-50%, -100%) rotate(${minuteAngle}deg)`;
+  sec.style.transform = `translate(-50%, -100%) rotate(${secondAngle}deg)`;
+}
+
+setInterval(updateClock, 1000);
+updateClock(); // run once immediately so it starts right away
+
+  </script>
+</body>
+</html>
